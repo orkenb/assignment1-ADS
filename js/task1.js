@@ -1,5 +1,7 @@
 // Task 1: sum of the digits of n written in base b
 
+const prompt = require("prompt-sync")({ sigint: true });
+
 let calls = 0;
 
 function digitSum(n, b) {
@@ -12,14 +14,13 @@ function digitSum(n, b) {
   return lastDigit + digitSum(rest, b);
 }
 
-const fs = require("fs");
-const text = fs.readFileSync(0, "utf8");
-const parts = text.trim().split(/\s+/);
-const n = Number(parts[0]);
-const b = Number(parts[1]);
+const nText = prompt("Enter n: ");
+const bText = prompt("Enter base b: ");
+const n = Number(nText);
+const b = Number(bText);
 
-if (!Number.isInteger(n) || !Number.isInteger(b)) {
-  console.log("Error: please enter two integers, for example: 2143 10");
+if (nText.trim() === "" || bText.trim() === "" || !Number.isInteger(n) || !Number.isInteger(b)) {
+  console.log("Error: n and b must be integers");
 } else if (b < 2) {
   console.log("Error: base b must be 2 or more");
 } else {

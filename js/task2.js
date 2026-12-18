@@ -1,5 +1,7 @@
 // Task 2: maximum of an array
 
+const prompt = require("prompt-sync")({ sigint: true });
+
 let calls = 0;
 
 function maxFrom(arr, i) {
@@ -15,19 +17,22 @@ function maxFrom(arr, i) {
   }
 }
 
-const fs = require("fs");
-const text = fs.readFileSync(0, "utf8");
-const parts = text.trim().split(/\s+/);
-const count = Number(parts[0]);
-const arr = parts.slice(1).map(Number);
+const countText = prompt("How many numbers: ");
+const count = Number(countText);
 
-if (text.trim() === "" || !Number.isInteger(count) || count < 1) {
-  console.log("Error: the array is empty, first enter how many numbers (1 or more)");
-} else if (arr.length !== count) {
-  console.log("Error: you said " + count + " numbers, but entered " + arr.length);
-} else if (arr.some(Number.isNaN)) {
-  console.log("Error: the array must contain only numbers");
+if (countText.trim() === "" || !Number.isInteger(count) || count < 1) {
+  console.log("Error: the array is empty, enter 1 or more numbers");
 } else {
-  console.log(maxFrom(arr, 0));
-  console.log("calls: " + calls);
+  const numbersText = prompt("Enter the numbers: ");
+  const parts = numbersText.trim().split(/\s+/);
+  const arr = parts.map(Number);
+
+  if (numbersText.trim() === "" || arr.length !== count) {
+    console.log("Error: you said " + count + " numbers, but entered a different amount");
+  } else if (arr.some(Number.isNaN)) {
+    console.log("Error: the array must contain only numbers");
+  } else {
+    console.log(maxFrom(arr, 0));
+    console.log("calls: " + calls);
+  }
 }

@@ -1,0 +1,23 @@
+{
+  "name": "assignment1",
+  "version": "1.0.0",
+  "description": "Algorithms and Data Structures, Assignment 1: Recursion. Parameters: x = 2143, v = 3.",
+  "main": "lesson1.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/orkenb/assignment1-ADS.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/orkenb/assignment1-ADS/issues"
+  },
+  "homepage": "https://github.com/orkenb/assignment1-ADS#readme",
+  "dependencies": {
+    "prompt-sync": "^4.2.0"
+  }
+}

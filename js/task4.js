@@ -1,7 +1,6 @@
 // Task 4: G(0) = p, G(1) = q, G(n) = G(n-1) + G(n-2), without storing results
-
+const prompt = require("prompt-sync")({ sigint: true });
 let calls = 0;
-
 function G(n, p, q) {
   calls++;
   if (n === 0) {
@@ -12,16 +11,15 @@ function G(n, p, q) {
   }
   return G(n - 1, p, q) + G(n - 2, p, q);
 }
-
-const fs = require("fs");
-const text = fs.readFileSync(0, "utf8");
-const numbers = text.match(/-?\d+/g) || [];
-const p = Number(numbers[0]);
-const q = Number(numbers[1]);
-const n = Number(numbers[2]);
-
-if (numbers.length < 3) {
-  console.log("Error: please enter p, q and n, for example: p=0 q=1 n=10");
+const pText = prompt("Enter p: ");
+const qText = prompt("Enter q: ");
+const nText = prompt("Enter n: ");
+const p = Number(pText);
+const q = Number(qText);
+const n = Number(nText);
+if (pText.trim() === "" || qText.trim() === "" || nText.trim() === "" ||
+  !Number.isInteger(p) || !Number.isInteger(q) || !Number.isInteger(n)) {
+  console.log("Error: p, q and n must be integers");
 } else if (n < 0) {
   console.log("Error: n must be 0 or more");
 } else if (n > 40) {
